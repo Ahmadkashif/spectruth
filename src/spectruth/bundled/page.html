@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>spectruth: the manual against the service</title>
+<style>
+:root{--sky:#cfe6f2;--deep:#0b3c5d;--ink:#10273a;--slip:#ffd84d;--rust:#a8321a;--pale:#eaf4f9;--mute:#3f5b70}
+*{box-sizing:border-box}body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 "Trebuchet MS","Gill Sans",Verdana,sans-serif}
+main,header>div{max-width:1080px;margin:auto;padding:0 28px}h1,h2,h3,p{margin:0}
+header{background:var(--deep);color:#fff;padding:52px 0 60px}header p{max-width:62ch;color:#dcebf4;margin-top:18px}
+h1{font-size:clamp(32px,5.4vw,58px);line-height:1.06;letter-spacing:-.02em;max-width:17ch;text-wrap:balance}
+.slip{background:var(--slip);margin:-32px auto 0;padding:22px 26px;transform:rotate(-.5deg);max-width:1024px;font-size:20px;line-height:1.4}
+h2{font-size:30px;line-height:1.15;margin:56px 0 8px;letter-spacing:-.01em}h2+p{max-width:66ch;margin-bottom:20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}button{font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:2px solid var(--deep);background:transparent;color:var(--deep);cursor:pointer}
+button span{font-weight:700}button[aria-pressed=true]{background:var(--deep);color:#fff}button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.errata{list-style:none;margin:0;padding:0;background:#fff}.errata>li{padding:20px 24px;border-bottom:2px solid var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px 28px}
+h3{font-size:18px;line-height:1.3;overflow-wrap:anywhere}.where{grid-column:1;color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.pair{grid-column:2;grid-row:1/span 3;display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair p{padding:10px 14px;overflow-wrap:anywhere;font-size:16px}.pair b{display:block;font-size:14px}.says{background:var(--pale)}.sends{background:var(--slip)}
+.count{grid-column:1;font-size:15px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+i{display:inline-block;height:12px;width:120px;background:linear-gradient(var(--rust),var(--rust)) 0/calc(var(--w)*100%) 100% no-repeat var(--sky)}
+.note{grid-column:1/-1;font-size:15px;color:var(--mute);margin-top:6px}[hidden]{display:none!important}
+.map{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-size:15px}.map li{break-inside:avoid;padding:3px 0 3px 26px;position:relative;overflow-wrap:anywhere}
+.map li:before,.key span:before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border:2px solid var(--deep)}.bad:before{background:var(--rust);border-color:var(--rust)!important}.soft:before{background:var(--slip)}.thin:before{background:linear-gradient(135deg,#fff 50%,var(--deep) 50%)}.ok:before{background:#fff}.none:before{background:transparent;border-style:dashed!important}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:14px}.key span{position:relative;padding-left:24px;font-size:15px}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;padding:12px 24px;border-bottom:2px solid var(--sky);font-weight:400}thead th{font-weight:700}td{font-variant-numeric:tabular-nums;white-space:nowrap}td i{margin-right:10px;vertical-align:-1px}.a{--rust:#7c93a4}.b{--rust:#0b3c5d}
+.end{margin:52px 0 60px;background:var(--pale);padding:26px}.end h2{margin-top:0}.end li{margin:8px 0;max-width:72ch}.end ul{padding-left:20px;margin:10px 0}
+@media(max-width:700px){main,header>div{padding:0 16px}.slip{margin:-28px 16px 0;font-size:18px}.errata>li{display:block;padding:18px 16px}.pair{margin:10px 0;grid-template-columns:1fr;gap:4px}.map{columns:1}thead{display:none}tr{display:block;padding:12px 16px;border-bottom:2px solid var(--sky)}th,td{display:block;border:0;padding:3px 0}td:before{content:attr(data-label);display:block;font-size:14px;color:var(--mute)}}
+.under{margin-top:14px;max-width:66ch}</style></head><body>
+<header><div><h1>What the manual says, and what the service sends</h1><p>The US National Weather Service publishes a free API and a machine-readable manual for it. Programs are written, and often generated, from that manual. spectruth asked the service real questions and compared every answer with the manual.</p></div></header>
+<p class=slip><b>{{HARD}} mismatches.</b> On {{DAY}}, in {{RESPONSES}} answers from {{ASKED}} of {{ENDPOINTS}} endpoints, {{HARD}} places do not match what the manual says. Another {{SOFT}} objects carry fields it never mentions.</p>
+<main>
+<h2>Correction slips</h2><p>Each entry is one place in the manual, however many endpoints use it. The bar shows how many of the recorded values differ.</p>
+<div class=pick><button type=button data-show="" aria-pressed=true>All <span>{{TOTAL}}</span></button>{{BUTTONS}}</div>
+<ol class=errata>{{ENTRIES}}</ol>
+<h2>Where the differences are</h2><p>Every endpoint in the manual that answers a GET request. {{BODY}} answers had a described body and were compared field by field.</p>
+<p class=key><span class=bad>Breaks a promise</span><span class=soft>Extra fields only</span><span class=ok>No difference found</span><span class=thin>Only status and type checked</span><span class=none>Not asked</span></p>
+<ul class=map>{{MAP}}</ul>
+<h2>Would it notice a change?</h2><p>To measure this, {{TRIED}} blind changes of each kind were planted in real answers. This table shows how many raised a new difference, next to a plain schema validator.</p>
+<table><thead><tr><th>Change made to an answer<th>Plain validator<th>spectruth</thead><tbody>{{SCORE}}</tbody></table><p class=under>A vanished field is rarely noticed because the manual marks few fields as always present. That is a gap in the manual, not one a checker can fill.</p>
+<div class=end><h2>Read this with care</h2><ul>
+<li>A difference does not say who is wrong. The manual may be out of date, or the service may have a fault.</li>
+<li>"No difference found" covers only the answers recorded on {{DAY}}. {{UNSEEN}} documented fields never appeared in at least 20 chances, which can be the season or the places asked.</li>
+<li>Manual version {{VERSION}}. Answers were recorded about one a second or slower. The totals are recorded results from that run. The answers are not stored here, only one short snippet per entry, and {{CONFIRMED}} of {{TOTAL}} snippets were checked again when this page was made.</li>
+<li>The quoted snippets come from the US National Weather Service, whose information is in the public domain. This page is unofficial and the service does not endorse it.</li></ul></div>
+</main>
+<script>
+const b=[...document.querySelectorAll('[data-show]')],l=[...document.querySelectorAll('.errata>li')];
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));l.forEach(i=>i.hidden=x.dataset.show!==''&&i.dataset.kind!==x.dataset.show)});
+</script></body></html>
