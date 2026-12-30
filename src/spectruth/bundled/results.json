@@ -1,0 +1,769 @@
+{
+ "title": "weather.gov API",
+ "version": "3.15.0",
+ "from": "2026-12-30",
+ "to": "2026-12-30",
+ "responses": 308,
+ "compared_in_full": 263,
+ "never_seen": 7,
+ "endpoints": {
+  "/alerts": "bad",
+  "/alerts/active": "soft",
+  "/alerts/active/area/{area}": "soft",
+  "/alerts/active/count": "ok",
+  "/alerts/active/region/{region}": "soft",
+  "/alerts/active/zone/{zoneId}": "soft",
+  "/alerts/types": "soft",
+  "/alerts/{id}": "soft",
+  "/aviation/cwsus/{cwsuId}": "ok",
+  "/aviation/cwsus/{cwsuId}/cwas": "bad",
+  "/aviation/cwsus/{cwsuId}/cwas/{date}/{sequence}": "thin",
+  "/aviation/sigmets": "bad",
+  "/aviation/sigmets/{atsu}": "bad",
+  "/aviation/sigmets/{atsu}/{date}": "bad",
+  "/aviation/sigmets/{atsu}/{date}/{time}": "bad",
+  "/glossary": "ok",
+  "/gridpoints/{wfo}/{x},{y}": "bad",
+  "/gridpoints/{wfo}/{x},{y}/forecast": "bad",
+  "/gridpoints/{wfo}/{x},{y}/forecast/hourly": "bad",
+  "/gridpoints/{wfo}/{x},{y}/stations": "ok",
+  "/gridpoints/{wfo}/{x},{y}/stations/marine": "thin",
+  "/icons": "ok",
+  "/icons/{set}/{timeOfDay}/{first}": "thin",
+  "/icons/{set}/{timeOfDay}/{first}/{second}": "none",
+  "/offices/{officeId}": "ok",
+  "/offices/{officeId}/briefing": "soft",
+  "/offices/{officeId}/briefing/download/latest": "thin",
+  "/offices/{officeId}/briefing/download/{briefingId}": "none",
+  "/offices/{officeId}/headlines": "bad",
+  "/offices/{officeId}/headlines/{headlineId}": "ok",
+  "/offices/{officeId}/weatherstories": "bad",
+  "/offices/{officeId}/weatherstories/download/{imageId}": "none",
+  "/points/{latitude},{longitude}": "ok",
+  "/points/{latitude},{longitude}/radio": "thin",
+  "/points/{latitude},{longitude}/stations": "thin",
+  "/products": "ok",
+  "/products/locations": "ok",
+  "/products/locations/{locationId}/types": "ok",
+  "/products/types": "ok",
+  "/products/types/{typeId}": "ok",
+  "/products/types/{typeId}/locations": "ok",
+  "/products/types/{typeId}/locations/{locationId}": "ok",
+  "/products/types/{typeId}/locations/{locationId}/latest": "ok",
+  "/products/{productId}": "ok",
+  "/radar/profilers/{stationId}": "thin",
+  "/radar/queues/{host}": "ok",
+  "/radar/servers": "ok",
+  "/radar/servers/{id}": "ok",
+  "/radar/spgds": "ok",
+  "/radar/stations": "ok",
+  "/radar/stations/{stationId}": "ok",
+  "/radar/stations/{stationId}/alarms": "ok",
+  "/radio": "ok",
+  "/radio/{callSign}": "ok",
+  "/radio/{callSign}/broadcast": "thin",
+  "/stations": "ok",
+  "/stations/{stationId}": "ok",
+  "/stations/{stationId}/observations": "bad",
+  "/stations/{stationId}/observations/latest": "bad",
+  "/stations/{stationId}/observations/{time}": "bad",
+  "/stations/{stationId}/tafs": "ok",
+  "/stations/{stationId}/tafs/{date}/{time}": "thin",
+  "/thumbnails/satellite/{area}": "thin",
+  "/zones": "ok",
+  "/zones/forecast/{zoneId}/observations": "bad",
+  "/zones/forecast/{zoneId}/stations": "ok",
+  "/zones/forecast/{zoneId}/stations/marine": "ok",
+  "/zones/{type}": "ok",
+  "/zones/{type}/{zoneId}": "ok",
+  "/zones/{type}/{zoneId}/forecast": "ok",
+  "/zones/{type}/{zoneId}/radio": "ok"
+ },
+ "entries": [
+  {
+   "kind": "wrong type",
+   "label": "OfficeWeatherStoryCollection",
+   "says": "array",
+   "example": "an object",
+   "detail": "documented array, got object",
+   "bad": 8,
+   "total": 8,
+   "responses": 8,
+   "endpoints": [
+    "/offices/{officeId}/weatherstories"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/OfficeWeatherStory"
+     }
+    },
+    "value": {}
+   }
+  },
+  {
+   "kind": "null",
+   "label": "Gridpoint12hForecastPeriod.temperatureTrend",
+   "says": "string or null, one of rising, falling",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 154,
+   "total": 154,
+   "responses": 11,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}/forecast"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "rising",
+      "falling"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "GridpointHourlyForecastPeriod.temperatureTrend",
+   "says": "string or null, one of rising, falling",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 1560,
+   "total": 1560,
+   "responses": 10,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}/forecast/hourly"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "rising",
+      "falling"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "Gridpoint.weather.values[].value[].coverage",
+   "says": "string or null, one of areas, brief, chance, definite, few, frequent and 10 more",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 33,
+   "total": 152,
+   "responses": 9,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "areas",
+      "brief",
+      "chance",
+      "definite",
+      "few",
+      "frequent",
+      "intermittent",
+      "isolated",
+      "likely",
+      "numerous",
+      "occasional",
+      "patchy",
+      "periods",
+      "scattered",
+      "slight_chance",
+      "widespread"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "Gridpoint.weather.values[].value[].intensity",
+   "says": "string or null, one of very_light, light, moderate, heavy",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 53,
+   "total": 152,
+   "responses": 9,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "very_light",
+      "light",
+      "moderate",
+      "heavy"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "Gridpoint.weather.values[].value[].weather",
+   "says": "string or null, one of blowing_dust, blowing_sand, blowing_snow, drizzle, fog, freezing_fog and 17 more",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 33,
+   "total": 152,
+   "responses": 9,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "blowing_dust",
+      "blowing_sand",
+      "blowing_snow",
+      "drizzle",
+      "fog",
+      "freezing_fog",
+      "freezing_drizzle",
+      "freezing_rain",
+      "freezing_spray",
+      "frost",
+      "hail",
+      "haze",
+      "ice_crystals",
+      "ice_fog",
+      "rain",
+      "rain_showers",
+      "sleet",
+      "smoke",
+      "snow",
+      "snow_showers",
+      "thunderstorms",
+      "volcanic_ash",
+      "water_spouts"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "MetarPhenomenon.modifier",
+   "says": "string or null, one of patches, blowing, low_drifting, freezing, shallow, partial and 1 more",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 44,
+   "total": 44,
+   "responses": 9,
+   "endpoints": [
+    "/stations/{stationId}/observations",
+    "/stations/{stationId}/observations/latest"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "patches",
+      "blowing",
+      "low_drifting",
+      "freezing",
+      "shallow",
+      "partial",
+      "showers"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "MetarPhenomenon.intensity",
+   "says": "string or null, one of light, heavy",
+   "example": "None",
+   "detail": "null is an allowed type, but is not in the list of values, so it is still not allowed",
+   "bad": 10,
+   "total": 44,
+   "responses": 5,
+   "endpoints": [
+    "/stations/{stationId}/observations",
+    "/stations/{stationId}/observations/latest"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "light",
+      "heavy"
+     ],
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "null",
+   "label": "Alert.description",
+   "says": "string",
+   "example": "None",
+   "detail": "",
+   "bad": 1,
+   "total": 2141,
+   "responses": 1,
+   "endpoints": [
+    "/alerts"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "type": "string"
+    },
+    "value": null
+   }
+  },
+  {
+   "kind": "unlisted value",
+   "label": "GridpointHourlyForecastPeriod.windDirection",
+   "says": "string, one of N, NNE, NE, ENE, E, ESE and 10 more",
+   "example": "''",
+   "detail": "''",
+   "bad": 74,
+   "total": 1560,
+   "responses": 4,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}/forecast/hourly"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW"
+     ],
+     "type": "string"
+    },
+    "value": ""
+   }
+  },
+  {
+   "kind": "unlisted value",
+   "label": "Gridpoint12hForecastPeriod.windDirection",
+   "says": "string, one of N, NNE, NE, ENE, E, ESE and 10 more",
+   "example": "''",
+   "detail": "''",
+   "bad": 1,
+   "total": 154,
+   "responses": 1,
+   "endpoints": [
+    "/gridpoints/{wfo}/{x},{y}/forecast"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "enum": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW"
+     ],
+     "type": "string"
+    },
+    "value": ""
+   }
+  },
+  {
+   "kind": "forbidden field",
+   "label": "Observation",
+   "says": "no other fields allowed",
+   "example": "'ASOS-HFM'",
+   "detail": "provider, subProvider",
+   "bad": 318,
+   "total": 318,
+   "responses": 26,
+   "endpoints": [
+    "/stations/{stationId}/observations",
+    "/stations/{stationId}/observations/latest",
+    "/stations/{stationId}/observations/{time}",
+    "/zones/forecast/{zoneId}/observations"
+   ],
+   "fields": [
+    "provider",
+    "subProvider"
+   ],
+   "snippet": {
+    "schema": {
+     "properties": {
+      "@context": {},
+      "geometry": {},
+      "@id": {},
+      "@type": {},
+      "elevation": {},
+      "station": {},
+      "stationId": {},
+      "stationName": {},
+      "timestamp": {},
+      "rawMessage": {},
+      "textDescription": {},
+      "icon": {},
+      "presentWeather": {},
+      "temperature": {},
+      "dewpoint": {},
+      "windDirection": {},
+      "windSpeed": {},
+      "windGust": {},
+      "barometricPressure": {},
+      "seaLevelPressure": {},
+      "visibility": {},
+      "maxTemperatureLast24Hours": {},
+      "minTemperatureLast24Hours": {},
+      "precipitationLastHour": {},
+      "precipitationLast3Hours": {},
+      "precipitationLast6Hours": {},
+      "relativeHumidity": {},
+      "windChill": {},
+      "heatIndex": {},
+      "cloudLayers": {}
+     },
+     "additionalProperties": false
+    },
+    "value": {
+     "provider": 0,
+     "subProvider": 0
+    }
+   }
+  },
+  {
+   "kind": "bad format",
+   "label": "OfficeHeadline.link",
+   "says": "string, format uri",
+   "example": "'https://weather.gov/media/afc/Mechanisms for Receiving NWS Alerts.pdf'",
+   "detail": "uri",
+   "bad": 1,
+   "total": 18,
+   "responses": 1,
+   "endpoints": [
+    "/offices/{officeId}/headlines"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "type": "string",
+     "format": "uri"
+    },
+    "value": "https://weather.gov/media/afc/Mechanisms for Receiving NWS Alerts.pdf"
+   }
+  },
+  {
+   "kind": "swapped coordinates",
+   "label": "GeoJsonFeature.geometry",
+   "says": "GeoJSON, where longitude comes first",
+   "example": "[37.721, -122.116]",
+   "detail": "",
+   "bad": 585,
+   "total": 4274,
+   "responses": 11,
+   "endpoints": [
+    "/aviation/cwsus/{cwsuId}/cwas",
+    "/aviation/sigmets",
+    "/aviation/sigmets/{atsu}",
+    "/aviation/sigmets/{atsu}/{date}",
+    "/aviation/sigmets/{atsu}/{date}/{time}"
+   ],
+   "fields": [],
+   "snippet": {
+    "schema": {
+     "properties": {
+      "type": {},
+      "coordinates": {}
+     }
+    },
+    "value": {
+     "type": "Point",
+     "coordinates": [
+      37.721,
+      -122.116
+     ]
+    }
+   }
+  },
+  {
+   "kind": "undocumented field",
+   "label": "Alert",
+   "says": "nothing",
+   "example": "'https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2088a83611a98895a2ab76efd9ddf13d...",
+   "detail": "@id, @type, geometry, replacedAt, replacedBy",
+   "bad": 2141,
+   "total": 2141,
+   "responses": 20,
+   "endpoints": [
+    "/alerts",
+    "/alerts/active",
+    "/alerts/active/area/{area}",
+    "/alerts/active/region/{region}",
+    "/alerts/active/zone/{zoneId}",
+    "/alerts/{id}"
+   ],
+   "fields": [
+    "@id",
+    "@type",
+    "geometry",
+    "replacedAt",
+    "replacedBy"
+   ],
+   "snippet": {
+    "schema": {
+     "properties": {
+      "id": {},
+      "areaDesc": {},
+      "geocode": {},
+      "affectedZones": {},
+      "references": {},
+      "sent": {},
+      "effective": {},
+      "onset": {},
+      "expires": {},
+      "ends": {},
+      "status": {},
+      "messageType": {},
+      "category": {},
+      "severity": {},
+      "certainty": {},
+      "urgency": {},
+      "event": {},
+      "sender": {},
+      "senderName": {},
+      "headline": {},
+      "description": {},
+      "instruction": {},
+      "note": {},
+      "response": {},
+      "parameters": {},
+      "scope": {},
+      "code": {},
+      "language": {},
+      "web": {},
+      "eventCode": {}
+     }
+    },
+    "value": {
+     "@id": 0,
+     "@type": 0,
+     "geometry": 0
+    }
+   }
+  },
+  {
+   "kind": "undocumented field",
+   "label": "NWSConnectDocumentMetadata",
+   "says": "nothing",
+   "example": "{'@version': '1.1'}",
+   "detail": "@context, briefing",
+   "bad": 8,
+   "total": 8,
+   "responses": 8,
+   "endpoints": [
+    "/offices/{officeId}/briefing"
+   ],
+   "fields": [
+    "@context",
+    "briefing"
+   ],
+   "snippet": {
+    "schema": {
+     "properties": {
+      "id": {},
+      "startTime": {},
+      "endTime": {},
+      "updateTime": {},
+      "title": {},
+      "description": {},
+      "priority": {},
+      "download": {}
+     }
+    },
+    "value": {
+     "@context": 0,
+     "briefing": 0
+    }
+   }
+  },
+  {
+   "kind": "undocumented field",
+   "label": "/alerts/types 200",
+   "says": "nothing",
+   "example": "[]",
+   "detail": "@context",
+   "bad": 1,
+   "total": 1,
+   "responses": 1,
+   "endpoints": [
+    "/alerts/types"
+   ],
+   "fields": [
+    "@context"
+   ],
+   "snippet": {
+    "schema": {
+     "properties": {
+      "eventTypes": {}
+     }
+    },
+    "value": {
+     "@context": 0
+    }
+   }
+  },
+  {
+   "kind": "undocumented field",
+   "label": "AlertJsonLd",
+   "says": "nothing",
+   "example": "{'@version': '1.1', 'wx': 'https://api.weather.gov/ontology#', '@vocab': 'https://api.w...",
+   "detail": "@context, @id, @type, affectedZones, areaDesc, category, certainty, code, description, effective, ends, event, eventCode, expires, geocode, geometry, headline, id, instruction, language, messageType, note, onset, parameters, references, response, scope, sender, senderName, sent, severity, status, urgency, web",
+   "bad": 1,
+   "total": 1,
+   "responses": 1,
+   "endpoints": [
+    "/alerts/{id}"
+   ],
+   "fields": [
+    "@context",
+    "@id",
+    "@type",
+    "affectedZones",
+    "areaDesc",
+    "category",
+    "certainty",
+    "code",
+    "description",
+    "effective",
+    "ends",
+    "event",
+    "eventCode",
+    "expires",
+    "geocode",
+    "geometry",
+    "headline",
+    "id",
+    "instruction",
+    "language",
+    "messageType",
+    "note",
+    "onset",
+    "parameters",
+    "references",
+    "response",
+    "scope",
+    "sender",
+    "senderName",
+    "sent",
+    "severity",
+    "status",
+    "urgency",
+    "web"
+   ],
+   "snippet": {
+    "schema": {
+     "properties": {
+      "@graph": {}
+     }
+    },
+    "value": {
+     "@context": 0,
+     "@id": 0,
+     "@type": 0
+    }
+   }
+  }
+ ],
+ "planted": {
+  "endpoints": 45,
+  "changes": {
+   "set to null": {
+    "tried": 200,
+    "plain_validator": 131,
+    "spectruth": 131
+   },
+   "removed": {
+    "tried": 200,
+    "plain_validator": 33,
+    "spectruth": 33
+   },
+   "retyped": {
+    "tried": 200,
+    "plain_validator": 160,
+    "spectruth": 160
+   },
+   "renamed value": {
+    "tried": 200,
+    "plain_validator": 35,
+    "spectruth": 73
+   },
+   "added": {
+    "tried": 200,
+    "plain_validator": 118,
+    "spectruth": 156
+   }
+  }
+ }
+}
